@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你的理想型人格测试 · LOVE TYPE</title>
+<meta name="description" content="24道题，测你被哪种人格吸引、适合什么恋爱模式。娱乐自我探索，非心理诊断。">
+<style>
+:root{
+  --bg:#fdf3f0; --bg2:#fbe7ec; --ink:#2b1220; --ink2:#54303f; --card:#fffaf8;
+  --rose:#e5487c; --rose2:#ff8fab; --gold:#d9a05b; --line:rgba(43,18,32,.12);
+  --shadow:0 18px 44px rgba(229,72,124,.16);
+}
+[data-theme="dark"]{--ink2:#e8bfd0;
+  --bg:#22101c; --bg2:#33182a; --ink:#ffeef4; --ink2:#d9a7bc; --card:#2e1626;
+  --rose:#ff7aa5; --rose2:#ffb3c9; --gold:#e5b97e; --line:rgba(255,238,244,.14);
+  --shadow:0 18px 44px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:
+    radial-gradient(60vw 60vw at 88% -10%, rgba(255,143,171,.38), transparent 62%),
+    radial-gradient(52vw 52vw at -14% 34%, rgba(217,160,91,.26), transparent 60%),
+    linear-gradient(168deg,var(--bg),var(--bg2));
+  color:var(--ink); min-height:100dvh; overflow-x:hidden;
+  transition:background .8s ease,color .8s ease;
+}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px calc(28px + env(safe-area-inset-bottom))}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px;
+  font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink2)}
+nav b{color:var(--ink);font-weight:700}
+.themeBtn{border:1px solid var(--line);background:transparent;color:var(--ink2);
+  border-radius:999px;padding:6px 12px;font-size:10px;letter-spacing:.3em;cursor:pointer}
+.screen{display:none}
+.screen.on{display:block;animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+/* ===== 首屏海报 ===== */
+.hero{position:relative;padding:34px 0 8px;overflow:visible}
+.giant{font-size:clamp(84px,24vw,168px);line-height:.9;font-weight:900;letter-spacing:-.04em;
+  color:var(--ink);white-space:nowrap;margin-left:-.06em;
+  animation:giantIn 1.1s cubic-bezier(.22,1,.36,1) both}
+.giant .dot{color:var(--rose)}
+@keyframes giantIn{from{opacity:0;transform:translateY(46px);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
+.orb{position:absolute;right:-46px;top:6px;width:196px;height:196px;border-radius:50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), rgba(255,255,255,0) 42%),
+    radial-gradient(circle at 50% 55%, var(--rose2), var(--rose) 68%, #b92c5c);
+  box-shadow:0 34px 60px rgba(229,72,124,.4), inset -18px -22px 44px rgba(120,10,50,.35);
+  animation:floaty 6.5s ease-in-out infinite;pointer-events:none}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;
+  background-image:radial-gradient(rgba(255,255,255,.55) 1.6px, transparent 1.7px);
+  background-size:15px 15px;opacity:.5}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+.hero h1{position:relative;z-index:2;font-size:clamp(34px,9.4vw,52px);line-height:1.16;font-weight:900;
+  margin-top:6px;animation:rise .9s .18s cubic-bezier(.22,1,.36,1) both}
+.hero h1 em{font-style:normal;color:var(--rose)}
+.hero p.lead{position:relative;z-index:2;margin-top:16px;font-size:15px;line-height:1.85;color:var(--ink2);
+  max-width:21em;animation:rise .9s .3s cubic-bezier(.22,1,.36,1) both}
+.side{position:absolute;right:-4px;top:238px;writing-mode:vertical-rl;font-size:10px;
+  letter-spacing:.42em;color:var(--ink2);text-transform:uppercase}
+.meta{display:flex;gap:22px;margin:26px 0 4px;font-size:10px;letter-spacing:.3em;color:var(--ink2);
+  text-transform:uppercase;animation:rise .9s .42s cubic-bezier(.22,1,.36,1) both}
+.meta b{display:block;font-size:21px;letter-spacing:0;color:var(--ink);margin-bottom:3px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;
+  box-shadow:var(--shadow);padding:22px;margin-top:20px;transition:background .8s ease}
+.card h2{font-size:13px;letter-spacing:.34em;text-transform:uppercase;color:#b81f52;margin-bottom:12px}
+.card p{font-size:14px;line-height:1.85;color:var(--ink2)}
+label.f{display:block;font-size:12px;letter-spacing:.24em;color:var(--ink2);margin:14px 0 8px}
+input.code{width:100%;padding:15px 16px;font-size:17px;letter-spacing:.14em;text-transform:uppercase;
+  border:1.5px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);outline:none}
+input.code:focus{border-color:var(--rose)}
+.err{display:none;margin-top:10px;font-size:13px;color:#c6284f;line-height:1.7}
+.err.show{display:block}
+.btn{display:block;width:100%;margin-top:16px;padding:17px;border:none;border-radius:999px;cursor:pointer;
+  font-size:16px;font-weight:800;letter-spacing:.12em;color:#fff;
+  background:linear-gradient(120deg,#c2255c,#d9480f);
+  box-shadow:0 14px 30px rgba(229,72,124,.35);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.note{margin-top:14px;font-size:12px;line-height:1.8;color:var(--ink2);text-align:center}
+footer{margin-top:30px;font-size:11px;line-height:1.9;color:var(--ink2);text-align:center}
+/* ===== 答题 ===== */
+.qtop{display:flex;justify-content:space-between;align-items:baseline;padding:22px 0 10px;
+  font-size:10px;letter-spacing:.34em;text-transform:uppercase;color:var(--ink2)}
+.qtop b{font-size:26px;letter-spacing:0;color:var(--ink)}
+.bar{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--rose2),var(--rose));transition:width .55s cubic-bezier(.22,1,.36,1)}
+.qtext{font-size:clamp(23px,6.4vw,30px);font-weight:900;line-height:1.45;margin:34px 0 8px;min-height:3.2em}
+.qsub{font-size:13px;color:var(--ink2);letter-spacing:.2em;margin-bottom:22px}
+.opt{display:block;width:100%;text-align:left;margin-top:14px;padding:19px 20px;cursor:pointer;
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;color:var(--ink);
+  font-size:16px;line-height:1.65;box-shadow:0 8px 22px rgba(43,18,32,.06);
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .25s,background .25s}
+.opt small{display:block;margin-top:5px;font-size:12.5px;color:var(--ink2);line-height:1.7}
+.opt:active{transform:scale(.975)}
+.opt.sel{border-color:var(--rose);background:linear-gradient(120deg,rgba(255,143,171,.22),rgba(255,122,89,.14))}
+.qnav{display:flex;justify-content:space-between;margin-top:26px}
+.linkbtn{background:none;border:none;color:var(--ink2);font-size:13px;letter-spacing:.2em;cursor:pointer;padding:8px 2px}
+.linkbtn:disabled{opacity:.35}
+/* ===== 结果 ===== */
+.rhero{position:relative;padding:30px 0 4px;text-align:left}
+.rno{font-size:10px;letter-spacing:.42em;color:#b81f52;text-transform:uppercase}
+.rtype{font-size:clamp(52px,15vw,86px);font-weight:900;line-height:1.08;letter-spacing:-.02em;margin-top:10px}
+.rtype em{font-style:normal;color:var(--rose)}
+.rtag{margin-top:12px;font-size:16px;line-height:1.8;color:var(--ink2)}
+.dim{margin-top:18px}
+.dim .row{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.18em;color:var(--ink2);margin-bottom:7px}
+.dim .row b{color:var(--ink)}
+.dim .track{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.dim .fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--rose));
+  transition:width 1.1s cubic-bezier(.22,1,.36,1)}
+.sec h3{font-size:19px;font-weight:900;margin-bottom:10px}
+.sec h3 span{color:#b81f52;font-size:11px;letter-spacing:.34em;display:block;margin-bottom:6px;text-transform:uppercase}
+.sec p{font-size:15px;line-height:1.95;color:var(--ink2)}
+.sec p+p{margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.chip{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:13px;color:var(--ink)}
+.chip.hot{background:linear-gradient(120deg,#c2255c,#d9480f);color:#fff;border:none;font-weight:700}
+.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14px;
+  transition:.45s cubic-bezier(.22,1,.36,1);z-index:50;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[data-theme="dark"] .card h2,[data-theme="dark"] .rno,[data-theme="dark"] .sec h3 span{color:#ff9dbd}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav><span><b>LOVE TYPE</b> · N°01</span><button class="themeBtn" id="themeBtn" type="button">昼 / 夜</button></nav>
+
+  <!-- 首屏 + 授权码 -->
+  <section class="screen on" id="scr-home">
+    <div class="hero">
+      <div class="orb" aria-hidden="true"></div>
+      <div class="giant">LOVE<span class="dot">.</span></div>
+      <h1>你的<em>理想型</em>，<br>是哪种人格？</h1>
+      <p class="lead">心动从来不是偶然。24 道题，测出你被哪种人格吸引、适合什么恋爱模式——还有 TA 出现时，你该怎么接住这段心动。</p>
+      <div class="side">Ideal Type · Personality Test</div>
+      <div class="meta">
+        <span><b>24</b>道题</span><span><b>8</b>种理想型</span><span><b>3</b>分钟</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>N°02 · 输入授权码</h2>
+      <p>购买后自动发货的授权码填在这里，即可开始测试。测完生成专属结果海报，可保存分享。</p>
+      <label class="f" for="codeIn">授权码 CODE</label>
+      <input class="code" id="codeIn" placeholder="LOVE-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <div class="err" id="codeErr" role="alert"></div>
+      <button class="btn" id="startBtn" type="button">开始测试 →</button>
+      <p class="note">一码一测 · 请勿把授权码发给他人<br>没收到码？回小红书订单页查看自动发货内容</p>
+    </div>
+    <footer>本测试为娱乐与自我探索用途，结果仅供参考，不构成心理诊断或情感建议。<br>题目与解读均为原创 · LOVE TYPE © 2026</footer>
+  </section>
+
+  <!-- 答题 -->
+  <section class="screen" id="scr-quiz">
+    <div class="qtop"><span>Question</span><span><b id="qNow">01</b> / 24</span></div>
+    <div class="bar"><i id="qBar"></i></div>
+    <div class="qtext" id="qText"></div>
+    <div class="qsub" id="qSub">凭第一感觉选，别想太久</div>
+    <div id="opts"></div>
+    <div class="qnav">
+      <button class="linkbtn" id="prevBtn" type="button">← 上一题</button>
+      <button class="linkbtn" id="quitBtn" type="button">退出测试</button>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="screen" id="scr-result">
+    <div class="rhero">
+      <div class="rno">Your Ideal Type · 你的理想型</div>
+      <div class="rtype" id="rType"></div>
+      <p class="rtag" id="rTag"></p>
+    </div>
+    <div class="card">
+      <h2>N°03 · 心动维度</h2>
+      <div id="dims"></div>
+    </div>
+    <div class="card sec"><h3><span>Portrait</span>TA 的样子</h3><div id="rPortrait"></div>
+      <div class="chips" id="rChips"></div></div>
+    <div class="card sec"><h3><span>Love Mode</span>你们的恋爱模式</h3><div id="rMode"></div></div>
+    <div class="card sec"><h3><span>Advice</span>相处小建议</h3><div id="rAdvice"></div></div>
+    <button class="btn" id="posterBtn" type="button">生成分享海报 ↓</button>
+    <button class="btn ghost" id="copyBtn" type="button">复制结果文案</button>
+    <button class="btn ghost" id="againBtn" type="button">再测一次</button>
+    <footer>娱乐自我探索 · 结果仅供参考，不构成心理诊断<br>LOVE TYPE © 2026</footer>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+/* ===== 授权码本地校验（与 gen_codes.py 一致）===== */
+const CHARSET="ABCDEFGHJKMNPQRSTUVWXYZ23456789", SALT="LOVE-TYPE-2026";
+function checkChar(body){let h=7;const s=SALT+body;
+  for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i)*(i+3))%9973;
+  return CHARSET[h%CHARSET.length];}
+function validCode(raw){
+  const c=(raw||"").trim().toUpperCase().replace(/\s/g,"");
+  if(!c.startsWith("LOVE-"))return false;
+  const full=c.slice(5).replace(/-/g,"");
+  return full.length===8&&[...full].every(ch=>CHARSET.includes(ch))&&checkChar(full.slice(0,7))===full[7];
+}
+
+/* ===== 题库：24题原创，三轴各8题 =====
+   A 心动开关 S浪漫氛围/T踏实安全 · B 相处节奏 H热烈/C舒缓 · C 表达方式 D直球/I含蓄 */
+const Q=[
+["第一次见面，哪个瞬间最让你心跳漏拍？","A","S","TA 笑起来时，眼里像有星星","氛围感拉满，整个人都在发光","T","TA 顺手帮你拉开椅子，记得你不吃香菜","细节稳妥，被照顾的感觉"],
+["约会选地点，你更想去？","A","S","江边看日落，风里都是晚霞的味道","要的就是心动氛围","T","常去的那家小店，坐老位置点老三样","熟悉安心，不用端着"],
+["TA 送你礼物，哪种更戳你？","A","S","一束花 + 手写卡片，仪式感拉满","被用心浪漫到的感觉","T","你念叨很久的实用好物，悄悄买好","TA 把你的话都记在心里"],
+["吵架冷战时，你最希望 TA？","B","H","立刻打电话过来，把话说开","情绪要当场解决","C","先各自冷静，晚点平静地聊","给彼此留呼吸的空间"],
+["周末的理想打开方式？","B","H","说走就走，去没去过的城市逛一天","生活要有点冒险","C","睡到自然醒，在家做饭看电影","平平淡淡才是真"],
+["TA 的消息回复节奏，你喜欢？","B","H","秒回，聊到停不下来","热情要看得见","C","忙完认真回，不用时刻在线","信任比秒回重要"],
+["告白这件事，你希望？","C","D","TA 直接说「我喜欢你，做我女朋友吧」","直球最动人","I","在一次次陪伴里，慢慢确认彼此","水到渠成的心照不宣"],
+["你难过的时候，最想要？","A","T","TA 什么都不问，先把肩膀借给你","安稳的陪伴胜过千言","S","TA 带你去看夜景，说「有我在呢」","浪漫能治愈一切"],
+["选 TA 的朋友圈风格？","A","S","摄影大片、旅行、展览，审美在线","有趣的灵魂","T","日常、美食、家人，烟火气十足","真实接地气"],
+["纪念日你更在意？","A","S","有没有惊喜和仪式感","爱需要被庆祝","T","有没有被记住、被放在心上","记性比排场重要"],
+["TA 吃醋了，你觉得？","B","H","有点可爱，说明在乎我","占有欲是爱的证据","C","希望 TA 理性沟通，别闹情绪","成熟的爱不猜疑"],
+["恋爱里的新鲜感，你的态度？","B","H","要不断制造，约会不能重样","心动需要保鲜","C","安稳本身就是一种浪漫","细水长流"],
+["TA 想你了，会怎么做让你最开心？","C","D","直接说「想你了，现在就想见你」","想念要说出口","I","默默点好你爱喝的奶茶送到楼下","行动比语言更甜"],
+["未来规划聊到哪一步你最安心？","A","T","聊过存款、城市、见家长的时间表","有计划才有安全感","S","聊环游世界、开小店、养只猫","梦想里有彼此"],
+["TA 的穿搭风格，你更吃哪款？","A","S","氛围感穿搭，走在街上回头率高","颜值即正义","T","干净清爽，舒服得体","耐看比惊艳重要"],
+["异地一个月，你需要？","B","H","每天视频，分享所有日常","距离要用热情填","C","各自忙碌，周末好好聊一次","独立又亲密"],
+["TA 夸你的时候，你喜欢？","C","D","当面直说「你今天真好看」","夸奖要大声","I","眼神停留久一点，嘴角藏不住笑","含蓄的心动更撩"],
+["选一个 TA 的技能点？","A","S","会弹吉他/摄影/调酒，有才艺光环","才华是加分项","T","会做饭/修东西/规划行程，靠谱","生活能力拉满"],
+["约会迟到十分钟，TA 的反应？","B","C","笑着说没事，已经点好你爱喝的","情绪稳定太加分","H","小小委屈一下，要你哄","被在乎的感觉"],
+["你们的相处模式更像？","B","C","像老朋友，舒服自在不费力","松弛感","H","像热恋期，黏黏糊糊分不开","甜度拉满"],
+["TA 表达爱意的方式，你选？","C","I","记得所有小事，默默对你好","润物细无声","D","天天把喜欢挂在嘴边","爱要热烈表达"],
+["遇到矛盾，你希望 TA 先？","C","D","直接说出不满，我们一起解决","有话直说","I","先抱抱你，情绪过了再谈事","温柔地化解"],
+["理想中的 TA 性格底色？","A","S","自由洒脱，像一阵风","不被定义的人生","T","温和坚定，像一座山","可以依靠的港湾"],
+["最后选一句最打动你的话","C","D","「我喜欢你，不是说说而已」","直球告白","I","「以后每个冬天，都陪你吃烤红薯」","藏在日常里的承诺"]
+];
+
+/* ===== 8 种理想型（原创解读）===== */
+const TYPES={
+"SHD":{name:"星光猎手",tag:"你爱的是那种一眼惊艳、热烈又直球的人——心动从不绕弯子。",
+ chips:["氛围感","直球告白","行动派","浪漫主义"],
+ portrait:["TA 出现的时候，自带打光。审美在线、会制造惊喜，喜欢你就明明白白说出来，约会从不无聊，纪念日永远有仪式感。","和 TA 在一起，你会被宠成偶像剧女主——只是偶尔也要提醒自己：热烈是 TA 的天性，细水长流需要两个人一起学。"],
+ mode:["你们的恋爱像夏天的烟火：绚烂、直接、毫不掩饰。TA 负责点火，你负责心动。","热恋期会很长，但要注意把「刺激感」慢慢换成「确定感」，感情才能走得远。"],
+ advice:["享受 TA 的浪漫，也把你的需求说清楚，TA 最吃直球这一套。","给 TA 一点舞台和夸奖，星光猎手越被欣赏，越愿意为你发光。"]},
+"SHI":{name:"月光诗人",tag:"你被温柔浪漫又含蓄的人吸引——心动藏在细节里，越品越甜。",
+ chips:["文艺气质","含蓄深情","仪式感","眼神杀"],
+ portrait:["TA 不太会说情话，但会把你的喜好记在备忘录里；不会大张旗鼓，却在每个重要日子悄悄准备惊喜。","TA 的浪漫是月光型的：不刺眼，但一直都在。越相处，你越会发现 TA 的深情。"],
+ mode:["你们像一首慢歌：暧昧期长、确认慢，但一旦在一起，甜度后劲十足。","TA 的爱需要你用心「翻译」，读懂那些没说出口的话，是这段感情的乐趣。"],
+ advice:["多给 TA 肯定的反馈，含蓄的人最怕自己的心意没被看见。","主动一点点没关系，TA 表面平静，心里早就小鹿乱撞。"]},
+"SCD":{name:"晚风旅人",tag:"你喜欢浪漫松弛、相处不费力的人——爱是晚风，不是暴风雨。",
+ chips:["松弛感","审美在线","直球真诚","自由灵魂"],
+ portrait:["TA 懂生活、爱自由，带你看展、旅行、吃好吃的，但从不给你压力。喜欢你会直说，想你也会直说。","和 TA 在一起像吹晚风：舒服、惬意、不用端着，做自己就好。"],
+ mode:["你们的恋爱节奏刚刚好：有浪漫也有留白，有心动也有呼吸感。","TA 不黏人，但关键时刻永远在场——这种「松弛的在乎」最难得。"],
+ advice:["别用「秒回」衡量 TA 的爱，看行动比看消息更准。","和 TA 一起规划小旅行，共同体验是你们感情的保鲜剂。"]},
+"SCI":{name:"云端收藏家",tag:"你爱的是有才华、有世界、又温柔克制的人——像收藏一件艺术品。",
+ chips:["才华横溢","精神共鸣","克制深情","独特品味"],
+ portrait:["TA 有自己的热爱和世界：音乐、摄影、书、远方。TA 不轻易心动，但动心了就是长情。","你被 TA 的精神世界吸引，TA 也只对懂自己的人敞开——你是那个例外。"],
+ mode:["你们是灵魂层面的契合：聊得来、品味同频，安静待在一起也不尴尬。","TA 的爱表达得慢，但每一分都是真的，需要你耐心等 TA 打开。"],
+ advice:["走进 TA 的爱好，就是走进 TA 的心里。","给 TA 独处空间，云端收藏家充电靠安静，充完电更爱你。"]},
+"THD":{name:"暖阳骑士",tag:"你爱的是靠谱又热烈的人——安全感和心动，TA 全都要给你。",
+ chips:["靠谱担当","热情直球","宠你没商量","行动力强"],
+ portrait:["TA 是那种说到做到的人：记得你的喜好、规划好未来，还天天把喜欢挂在嘴边。","既能给你遮风挡雨的安全感，又能给你热恋期的甜——这种人是稀缺品。"],
+ mode:["你们的恋爱又稳又甜：TA 主动、担当、护短，你只需要安心被爱。","吵架不过夜，因为 TA 会先低头——不是认输，是舍不得你难过。"],
+ advice:["别把 TA 的好当理所当然，偶尔的回馈会让 TA 更拼命宠你。","有想法直接说，暖阳骑士最怕猜你的心思。"]},
+"THI":{name:"壁炉守夜人",tag:"你被踏实深情、默默付出的人打动——TA 的爱是冬夜里的壁炉。",
+ chips:["默默付出","长情专一","情绪稳定","细节控"],
+ portrait:["TA 不善言辞，但你的事永远排第一：下雨天来接你、生病时守着你、记得你所有小习惯。","TA 的热烈藏在行动里，不声张，却烫人。"],
+ mode:["你们的感情越处越浓，像壁炉的火：不张扬，但整夜温暖。","TA 可能不会制造惊喜，但会把每一天都过成「被照顾」的日子。"],
+ advice:["主动夸 TA、抱 TA，守夜人也需要被看见、被需要。","想要仪式感就明说，TA 不是不浪漫，只是需要你给个方向。"]},
+"TCD":{name:"人间清醒派",tag:"你喜欢成熟理性、沟通顺畅的人——恋爱也要谈得明明白白。",
+ chips:["成熟理性","沟通高手","边界感","共同成长"],
+ portrait:["TA 情绪稳定、有规划、说话算话，喜欢你会直说，不舒服也会好好沟通。","和 TA 在一起不内耗：没有猜疑、没有冷战，只有一起变好的踏实感。"],
+ mode:["你们是「合伙人式恋爱」：互相尊重、共同成长，浪漫藏在并肩作战里。","TA 的爱不轰轰烈烈，但经得起时间检验，越久越香。"],
+ advice:["欣赏 TA 的理性，也偶尔带 TA 任性一次，生活需要一点甜。","把你的小情绪说出来，清醒派最擅长解决问题，别让他猜。"]},
+"TCI":{name:"港湾先生/小姐",tag:"你爱的是温和坚定、细水长流的人——TA 是你想停靠的港湾。",
+ chips:["温和坚定","细水长流","包容体贴","岁月静好"],
+ portrait:["TA 像一座港湾：不吵不闹、包容体贴，和 TA 在一起，整个人都安静下来。","TA 的爱是日常型的：一杯热水、一句晚安、一个永远为你留的位置。"],
+ mode:["你们的恋爱是岁月静好型：没有大起大落，只有越来越深的默契。","这种感情最适合走向长久——平淡里藏着最深的浪漫。"],
+ advice:["珍惜这份安稳，也主动为生活加点小惊喜，别让日子太素。","TA 习惯照顾你，记得也问问 TA 累不累，港湾也需要停靠。"]}
+};
+const AXIS={A:["S","浪漫氛围","踏实安全"],B:["H","热烈浓烈","舒缓松弛"],C:["D","直球表达","含蓄深情"]};
+
+/* ===== 流程 ===== */
+const $=id=>document.getElementById(id);
+let idx=0,answers=new Array(Q.length).fill(null),result=null;
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));
+  $(id).classList.add("on");window.scrollTo({top:0,behavior:"smooth"});}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2400);}
+
+$("startBtn").onclick=()=>{
+  const v=$("codeIn").value;
+  if(!validCode(v)){
+    const e=$("codeErr");
+    e.textContent="授权码不对哦～检查一下有没有输错字母（注意区分数字和字母），或回小红书订单页复制自动发货的完整授权码。";
+    e.classList.add("show");return;
+  }
+  $("codeErr").classList.remove("show");
+  idx=0;answers.fill(null);show("scr-quiz");renderQ();
+};
+$("codeIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("startBtn").click();});
+
+function renderQ(){
+  const q=Q[idx];
+  $("qNow").textContent=String(idx+1).padStart(2,"0");
+  $("qBar").style.width=((idx)/Q.length*100)+"%";
+  $("qText").textContent=q[0];
+  $("prevBtn").disabled=idx===0;
+  const box=$("opts");box.innerHTML="";
+  [[q[2],q[3],q[4]],[q[5],q[6],q[7]]].forEach(([pole,title,sub])=>{
+    const b=document.createElement("button");b.type="button";b.className="opt";
+    if(answers[idx]===pole)b.classList.add("sel");
+    b.innerHTML=title+"<small>"+sub+"</small>";
+    b.onclick=()=>{
+      answers[idx]=pole;b.classList.add("sel");
+      setTimeout(()=>{ if(idx<Q.length-1){idx++;renderQ();} else finish(); },260);
+    };
+    box.appendChild(b);
+  });
+}
+$("prevBtn").onclick=()=>{if(idx>0){idx--;renderQ();}};
+$("quitBtn").onclick=()=>show("scr-home");
+
+function finish(){
+  $("qBar").style.width="100%";
+  const score={S:0,T:0,H:0,C:0,D:0,I:0};
+  Q.forEach((q,i)=>{score[answers[i]]++;});
+  const key=(score.S>=score.T?"S":"T")+(score.H>=score.C?"H":"C")+(score.D>=score.I?"D":"I");
+  result={key,...TYPES[key],score};
+  $("rType").innerHTML="「<em>"+result.name+"</em>」";
+  $("rTag").textContent=result.tag;
+  const dims=$("dims");dims.innerHTML="";
+  [["A",score.S,score.T],["B",score.H,score.C],["C",score.D,score.I]].forEach(([ax,a,b])=>{
+    const pct=Math.round(a/(a+b)*100);
+    const d=document.createElement("div");d.className="dim";
+    d.innerHTML='<div class="row"><span><b>'+AXIS[ax][1]+" "+pct+'%</b></span><span>'+AXIS[ax][2]+" "+(100-pct)+'%</span></div>'+
+      '<div class="track"><div class="fill"></div></div>';
+    dims.appendChild(d);
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      d.querySelector(".fill").style.width=pct+"%";}));
+  });
+  const paras=arr=>arr.map(p=>"<p>"+p+"</p>").join("");
+  $("rPortrait").innerHTML=paras(result.portrait);
+  $("rMode").innerHTML=paras(result.mode);
+  $("rAdvice").innerHTML=paras(result.advice);
+  $("rChips").innerHTML=result.chips.map((c,i)=>
+    '<span class="chip'+(i===0?" hot":"")+'">'+c+"</span>").join("");
+  show("scr-result");
+}
+$("againBtn").onclick=()=>{idx=0;answers.fill(null);show("scr-quiz");renderQ();};
+$("copyBtn").onclick=async()=>{
+  const txt="我的理想型是「"+result.name+"」——"+result.tag+"\n来测测你的理想型人格吧～";
+  try{await navigator.clipboard.writeText(txt);toast("结果文案已复制，去分享吧");}
+  catch(e){toast("复制失败，长按结果页截图分享也可以");}
+};
+
+/* ===== 分享海报（canvas 1080×1350）===== */
+$("posterBtn").onclick=()=>{
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+  const x=cv.getContext("2d");
+  const g=x.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#fdf3f0");g.addColorStop(.55,"#fbe7ec");g.addColorStop(1,"#ffd9e4");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  const og=x.createRadialGradient(880,240,40,880,240,330);
+  og.addColorStop(0,"#ffb3c9");og.addColorStop(.6,"#ff8fab");og.addColorStop(1,"#e5487c");
+  x.fillStyle=og;x.beginPath();x.arc(880,250,300,0,7);x.fill();
+  x.fillStyle="rgba(255,255,255,.5)";
+  for(let i=0;i<260;i++){const a=Math.random()*7,r=Math.random()*285;
+    x.beginPath();x.arc(880+Math.cos(a)*r,250+Math.sin(a)*r,4,0,7);x.fill();}
+  x.fillStyle="#2b1220";x.font="900 190px sans-serif";x.fillText("LOVE.",56,300);
+  x.fillStyle="#e5487c";x.font="600 34px sans-serif";
+  x.fillText("Y O U R   I D E A L   T Y P E",60,420);
+  x.fillStyle="#6d4356";x.font="44px sans-serif";x.fillText("我的理想型是",60,540);
+  x.fillStyle="#2b1220";x.font="900 138px sans-serif";
+  x.fillText("「"+result.name+"」",48,700);
+  x.fillStyle="#6d4356";x.font="40px sans-serif";
+  wrapText(x,result.tag,60,790,900,62);
+  result.chips.forEach((c,i)=>{
+    const cx=60+(i%2)*430,cy=1010+Math.floor(i/2)*96;
+    x.fillStyle=i===0?"#e5487c":"rgba(255,255,255,.75)";
+    roundRect(x,cx,cy,380,68,34);x.fill();
+    x.fillStyle=i===0?"#fff":"#2b1220";x.font="600 34px sans-serif";
+    x.fillText(c,cx+34,cy+46);
+  });
+  x.fillStyle="#6d4356";x.font="30px sans-serif";
+  x.fillText("你的理想型人格测试 · LOVE TYPE",60,1288);
+  const a=document.createElement("a");
+  a.download="我的理想型-"+result.name+".png";
+  a.href=cv.toDataURL("image/png");a.click();
+  toast("海报已生成，去发小红书吧");
+};
+function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);
+  x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);
+  x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function wrapText(x,text,a,b,maxW,lh){let line="",y=b;
+  for(const ch of text){if(x.measureText(line+ch).width>maxW){x.fillText(line,a,y);line=ch;y+=lh;}
+    else line+=ch;}
+  if(line)x.fillText(line,a,y);}
+
+/* ===== 主题 ===== */
+$("themeBtn").onclick=()=>{
+  const h=document.documentElement;
+  h.dataset.theme=h.dataset.theme==="dark"?"light":"dark";
+};
+</script>
+</body>
+</html>
