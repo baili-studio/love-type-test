@@ -128,6 +128,60 @@ footer{margin-top:30px;font-size:11px;line-height:1.9;color:var(--ink2);text-ali
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+/* ===== 审美精修层 2026-12-26（按 frontend-design Skill 4.2）===== */
+/* 主按钮：去掉橙红廉价渐变，改深玫红纯色+偏移柔影 */
+.btn{background:#c2255c;box-shadow:0 16px 32px -10px rgba(194,37,92,.55)}
+.btn:active{transform:scale(.96)}
+.chip.hot{background:#c2255c}
+/* 巨字贴边裁切出血，海报感拉满 */
+.hero{padding-top:22px}
+.giant{font-size:clamp(96px,27.5vw,190px);margin-left:-.09em;letter-spacing:-.045em}
+/* 主体球：去掉规则点阵（素材感），改柔光球+细环+稀疏星光 */
+.orb{width:178px;height:178px;right:-52px;top:2px;
+  background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.98),rgba(255,214,228,.55) 34%,rgba(255,255,255,0) 58%),
+    radial-gradient(circle at 52% 58%,#ffb3c9,#f06292 62%,#c2255c);
+  box-shadow:0 38px 64px -18px rgba(194,37,92,.55),inset -22px -26px 48px rgba(120,10,50,.32)}
+.orb::after{inset:-14px;border:1px solid rgba(229,72,124,.4);background-image:none;opacity:1}
+.orb::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background-image:radial-gradient(rgba(255,255,255,.9) 1.8px,transparent 2px),
+    radial-gradient(rgba(255,255,255,.6) 1.2px,transparent 1.4px);
+  background-size:67px 83px,43px 59px;background-position:12px 20px,30px 8px;opacity:.65}
+/* 数据行：分隔线+等宽数字，去掉散架感 */
+.meta{gap:0}
+.meta span{padding-right:18px;margin-right:18px;border-right:1px solid var(--line)}
+.meta span:last-child{border-right:none;padding-right:0;margin-right:0}
+.meta b{font-variant-numeric:tabular-nums}
+/* 竖排边注下移避开正文 */
+.side{top:262px;opacity:.75}
+/* 答题页：填满纵向、幽灵大编号、选项 A/B 徽章 */
+#scr-quiz{position:relative;min-height:calc(100dvh - 120px)}
+#scr-quiz::before{content:"Q";position:absolute;right:-18px;top:96px;font-size:230px;
+  font-weight:900;line-height:1;color:rgba(229,72,124,.07);pointer-events:none}
+.qtext{margin-top:46px;position:relative}
+.opt{position:relative;padding:22px 20px 22px 64px;border-radius:20px}
+.opt .ab{position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  font-style:normal;font-size:13px;font-weight:800;letter-spacing:.05em;
+  border:1.5px solid var(--line);color:var(--ink2);background:transparent;
+  transition:background .25s,color .25s,border-color .25s}
+.opt.sel .ab{background:#c2255c;border-color:#c2255c;color:#fff}
+.opt.sel{background:rgba(255,143,171,.16)}
+.qnav{margin-top:38px}
+.bar{height:7px}
+.bar i{background:#c2255c}
+/* 结果页：类型名加光环主体、维度条纯色、卡片层级收紧 */
+.rhero{padding-top:38px}
+.rhero::before{content:"";position:absolute;right:-96px;top:22px;width:186px;height:186px;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.9),rgba(255,179,201,.5) 40%,rgba(255,255,255,0) 66%),
+    radial-gradient(circle at 55% 60%,#ffb3c9,#f06292 64%,#c2255c);
+  box-shadow:0 34px 56px -20px rgba(194,37,92,.5);opacity:.9;
+  animation:floaty 7s ease-in-out infinite}
+.rtype{position:relative;z-index:1}
+.rtag{position:relative;z-index:1;max-width:17em}
+.dim .fill{background:#e5487c}
+.card{border-radius:24px}
+@media (prefers-reduced-motion:reduce){.orb,.rhero::before{animation:none}}
 </style>
 </head>
 <body>
@@ -308,10 +362,10 @@ function renderQ(){
   $("qText").textContent=q[0];
   $("prevBtn").disabled=idx===0;
   const box=$("opts");box.innerHTML="";
-  [[q[2],q[3],q[4]],[q[5],q[6],q[7]]].forEach(([pole,title,sub])=>{
+  [[q[2],q[3],q[4]],[q[5],q[6],q[7]]].forEach(([pole,title,sub],oi)=>{
     const b=document.createElement("button");b.type="button";b.className="opt";
     if(answers[idx]===pole)b.classList.add("sel");
-    b.innerHTML=title+"<small>"+sub+"</small>";
+    b.innerHTML='<i class="ab" aria-hidden="true">'+(oi===0?"A":"B")+"</i>"+title+"<small>"+sub+"</small>";
     b.onclick=()=>{
       answers[idx]=pole;b.classList.add("sel");
       setTimeout(()=>{ if(idx<Q.length-1){idx++;renderQ();} else finish(); },260);
@@ -376,12 +430,29 @@ $("posterBtn").onclick=()=>{
   x.fillText("「"+result.name+"」",48,700);
   x.fillStyle="#6d4356";x.font="40px sans-serif";
   wrapText(x,result.tag,60,790,900,62);
+  /* 心动维度条：填海报中段空白，也给分享者谈资 */
+  const sc=result.score,dimRows=[["浪漫氛围",sc.S,sc.T,"踏实安全"],
+    ["热烈浓烈",sc.H,sc.C,"舒缓松弛"],["直球表达",sc.D,sc.I,"含蓄深情"]];
+  dimRows.forEach(([ln,a,b,rn],i)=>{
+    const pct=Math.round(a/(a+b)*100),y=952+i*74;
+    x.font="600 30px sans-serif";x.fillStyle="#2b1220";
+    x.fillText(ln+" "+pct+"%",60,y);
+    x.fillStyle="#6d4356";x.textAlign="right";
+    x.fillText(rn+" "+(100-pct)+"%",1020,y);x.textAlign="left";
+    x.fillStyle="rgba(43,18,32,.12)";roundRect(x,60,y+16,960,14,7);x.fill();
+    x.fillStyle="#e5487c";roundRect(x,60,y+16,960*pct/100,14,7);x.fill();
+  });
+  let chipX=60;
   result.chips.forEach((c,i)=>{
-    const cx=60+(i%2)*430,cy=1010+Math.floor(i/2)*96;
-    x.fillStyle=i===0?"#e5487c":"rgba(255,255,255,.75)";
-    roundRect(x,cx,cy,380,68,34);x.fill();
-    x.fillStyle=i===0?"#fff":"#2b1220";x.font="600 34px sans-serif";
-    x.fillText(c,cx+34,cy+46);
+    x.font="600 34px sans-serif";
+    const w=x.measureText(c).width+68;
+    if(chipX+w>1020)chipX=60;
+    const cy=chipX===60&&i>0?1252:1168;
+    x.fillStyle=i===0?"#c2255c":"rgba(255,255,255,.8)";
+    roundRect(x,chipX,cy,w,64,32);x.fill();
+    x.fillStyle=i===0?"#fff":"#2b1220";
+    x.fillText(c,chipX+34,cy+43);
+    chipX+=w+22;
   });
   x.fillStyle="#6d4356";x.font="30px sans-serif";
   x.fillText("你的理想型人格测试 · LOVE TYPE",60,1288);
