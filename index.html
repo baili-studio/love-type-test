@@ -211,6 +211,59 @@ footer{margin-top:30px;font-size:11px;line-height:1.9;color:var(--ink2);text-ali
 .giant{position:relative;z-index:0}
 [data-theme="dark"] .hero-art img{filter:brightness(.92) saturate(1.05)}
 @media (prefers-reduced-motion:reduce){.hero-art{animation:none}}
+
+/* ===== 全端适配+分享层 2026-12-26 ===== */
+nav{position:relative;z-index:6}
+.themeBtn{background:var(--card);box-shadow:0 6px 18px rgba(194,37,92,.14)}
+.giant{pointer-events:none}
+.side{z-index:2}
+.hero-art img{-webkit-mask-image:radial-gradient(ellipse 58% 72% at 78% 40%,#000 36%,transparent 90%);
+  mask-image:radial-gradient(ellipse 58% 72% at 78% 40%,#000 36%,transparent 90%)}
+.share-grid{display:grid;gap:12px;margin-top:16px}
+.sbtn{margin-top:0;padding:16px 14px;line-height:1.5}
+.sbtn small{display:block;font-size:11px;font-weight:600;letter-spacing:.14em;opacity:.75;margin-top:3px}
+.share .btn{width:100%}
+@media (min-width:640px){.share-grid{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:700px){
+  .wrap{max-width:640px}
+  .hero h1{font-size:56px}
+  .hero p.lead{font-size:16px}
+}
+@media (min-width:1024px){
+  .wrap{max-width:1120px;padding:0 48px 48px}
+  nav{padding:30px 0 10px;font-size:11px}
+  .hero{padding:52px 0 30px;min-height:540px}
+  .giant{font-size:clamp(190px,17.5vw,272px)}
+  .hero-art{width:min(47vw,620px);right:-36px;top:-46px}
+  .hero h1{font-size:68px;margin-top:14px}
+  .hero p.lead{font-size:17px;max-width:25em;margin-top:22px}
+  .side{top:330px;right:2px}
+  .meta{margin-top:42px;gap:0}
+  .meta b{font-size:26px}
+  #scr-home .card{max-width:580px;padding:30px}
+  #scr-home footer{text-align:left;max-width:580px}
+  #scr-quiz{max-width:780px;margin:0 auto;padding-top:36px}
+  .qtext{font-size:36px;margin-top:64px}
+  .opt{font-size:17px;padding:24px 24px 24px 70px}
+  #scr-result.on{display:grid;grid-template-columns:470px 1fr;column-gap:26px;align-items:start}
+  #scr-result .rhero{grid-row:span 4;padding-top:34px}
+  #scr-result .card{margin-top:20px}
+  #scr-result .share,#scr-result footer{grid-column:1/-1}
+  #scr-result #againBtn{grid-column:1/-1;max-width:420px;margin-left:auto;margin-right:auto}
+  .rfig{margin:0}
+  .sec p{font-size:16px}
+}
+@media (min-width:1600px){
+  .wrap{max-width:1260px}
+  .giant{font-size:300px}
+  .hero-art{width:680px}
+  .hero h1{font-size:76px}
+}
+@media (max-width:380px){
+  .wrap{padding:0 16px 24px}
+  .card{padding:19px}
+  .meta span{padding-right:13px;margin-right:13px}
+}
 </style>
 </head>
 <body>
@@ -273,8 +326,16 @@ footer{margin-top:30px;font-size:11px;line-height:1.9;color:var(--ink2);text-ali
       <div class="chips" id="rChips"></div></div>
     <div class="card sec"><h3><span>Love Mode</span>你们的恋爱模式</h3><div id="rMode"></div></div>
     <div class="card sec"><h3><span>Advice</span>相处小建议</h3><div id="rAdvice"></div></div>
-    <button class="btn" id="posterBtn" type="button">生成分享海报 ↓</button>
-    <button class="btn ghost" id="copyBtn" type="button">复制结果文案</button>
+    <div class="card share">
+      <h2>N°04 · 分享结果</h2>
+      <p>把你的理想型发给朋友看看——海报图片、结果文案、邀请朋友来测，三种方式任选。</p>
+      <div class="share-grid">
+        <button class="btn sbtn" id="sharePosterBtn" type="button">分享海报图片<small>手机调系统分享 · 电脑自动下载</small></button>
+        <button class="btn ghost sbtn" id="copyBtn" type="button">复制结果文案<small>含我的理想型 + 测试链接</small></button>
+        <button class="btn ghost sbtn" id="inviteBtn" type="button">邀请朋友测<small>复制邀请文案发给 TA</small></button>
+      </div>
+      <button class="btn ghost" id="posterBtn" type="button">下载海报图片 ↓</button>
+    </div>
     <button class="btn ghost" id="againBtn" type="button">再测一次</button>
     <footer>娱乐自我探索 · 结果仅供参考，不构成心理诊断<br>LOVE TYPE © 2026</footer>
   </section>
@@ -426,7 +487,7 @@ function finish(){
   const figSrc=TYPE_IMAGES[key];
   $("rHero").classList.toggle("has-fig",!!figSrc);
   if(figSrc){$("rFigImg").src=figSrc;$("rFigImg").alt=result.name+"形象图";
-    $("rFigType").innerHTML="「<em>"+result.name+"</em>」";$("rFigType").style.fontSize=result.name.length>5?"9.2vw":"";
+    $("rFigType").innerHTML="「<em>"+result.name+"</em>」";$("rFigType").style.fontSize=result.name.length>5?"min(9.2vw,62px)":"";
     $("rFigTag").textContent=result.tag;}
   const dims=$("dims");dims.innerHTML="";
   [["A",score.S,score.T],["B",score.H,score.C],["C",score.D,score.I]].forEach(([ax,a,b])=>{
@@ -447,14 +508,23 @@ function finish(){
   show("scr-result");
 }
 $("againBtn").onclick=()=>{idx=0;answers.fill(null);show("scr-quiz");renderQ();};
-$("copyBtn").onclick=async()=>{
-  const txt="我的理想型是「"+result.name+"」——"+result.tag+"\n来测测你的理想型人格吧～";
-  try{await navigator.clipboard.writeText(txt);toast("结果文案已复制，去分享吧");}
-  catch(e){toast("复制失败，长按结果页截图分享也可以");}
-};
+const TEST_URL="https://baili-studio.github.io/love-type-test/";
+function resultText(){return "我的理想型是「"+result.name+"」——"+result.tag+"\n24道题测出你被哪种人格吸引，来测测你的理想型吧："+TEST_URL;}
+function inviteText(){return "我刚测了理想型人格测试，结果是「"+result.name+"」！24道题、3分钟，测你被哪种人格吸引、适合什么恋爱模式。你也来测测，看看咱俩的理想型一不一样："+TEST_URL;}
+async function copyText(txt,okMsg){
+  try{await navigator.clipboard.writeText(txt);toast(okMsg);return true;}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand("copy");}catch(_){}
+    ta.remove();toast(ok?okMsg:"复制失败，长按结果页截图分享也可以");return ok;
+  }
+}
+$("copyBtn").onclick=()=>copyText(resultText(),"结果文案已复制，去分享吧");
+$("inviteBtn").onclick=()=>copyText(inviteText(),"邀请文案已复制，发给朋友吧");
 
 /* ===== 分享海报（canvas 1080×1350）===== */
-$("posterBtn").onclick=async()=>{
+async function buildPosterCanvas(){
   const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
   const x=cv.getContext("2d");
   const figSrc=TYPE_IMAGES[result.key];
@@ -483,10 +553,7 @@ $("posterBtn").onclick=async()=>{
     x.fillText(dTxt,60,1246);
     x.fillStyle="#6d4356";x.font="30px sans-serif";
     x.fillText("你的理想型人格测试 · LOVE TYPE",60,1306);
-    const a2=document.createElement("a");
-    a2.download="我的理想型-"+result.name+".png";
-    a2.href=cv.toDataURL("image/png");a2.click();
-    toast("海报已生成，去发小红书吧");return;
+    return cv;
   }
 
   /* 无形象图：GPT 粉色水母全幅背景 + 奶油渐变托字 */
@@ -533,10 +600,33 @@ $("posterBtn").onclick=async()=>{
   });
   x.fillStyle="#6d4356";x.font="30px sans-serif";
   x.fillText("你的理想型人格测试 · LOVE TYPE",60,1288);
-  const a=document.createElement("a");
-  a.download="我的理想型-"+result.name+".png";
-  a.href=cv.toDataURL("image/png");a.click();
+  return cv;
+}
+async function posterBlob(){const cv=await buildPosterCanvas();
+  return new Promise(res=>cv.toBlob(res,"image/png"));}
+async function downloadPoster(){
+  const blob=await posterBlob();const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");a.download="我的理想型-"+result.name+".png";
+  a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),4000);
   toast("海报已生成，去发小红书吧");
+}
+$("posterBtn").onclick=()=>downloadPoster();
+$("sharePosterBtn").onclick=async()=>{
+  try{
+    const blob=await posterBlob();
+    const file=new File([blob],"我的理想型-"+result.name+".png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:"我的理想型是「"+result.name+"」",text:resultText()});
+      toast("已打开系统分享");
+    }else if(navigator.share){
+      await navigator.share({title:"我的理想型是「"+result.name+"」",text:resultText(),url:TEST_URL});
+    }else{
+      await downloadPoster();
+    }
+  }catch(e){
+    if(e&&e.name==="AbortError")return;
+    try{await downloadPoster();}catch(_){toast("分享失败，可点下载海报图片");}
+  }
 };
 function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);
   x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);
